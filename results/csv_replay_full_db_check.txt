@@ -1,0 +1,3 @@
+﻿rows for source | 173514 | 173514 | 40
+repeated (cart,recorded_at) pairs kept as separate rows | 714
+delivery demo rows | 721

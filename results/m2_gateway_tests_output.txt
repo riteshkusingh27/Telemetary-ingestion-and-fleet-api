@@ -1,0 +1,26 @@
+﻿python : test_csv_replay_reuses_ids_and_keeps_repeated_timestamp_rows 
+(gateway.tests.test_gateway.GatewayTests.test_csv_replay_reuses_ids_and_keeps_repeated_timestamp_rows) ... ok
+At line:1 char:394
++ ... and fleet"; python -m unittest gateway.tests.test_gateway -v 2>&1 | T ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_csv_replay...mp_rows) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_full_queue_refuses_new_readings_and_keeps_existing_ones 
+(gateway.tests.test_gateway.GatewayTests.test_full_queue_refuses_new_readings_and_keeps_existing_ones) ... ok
+test_lost_acknowledgement_after_commit_leaves_no_missing_or_duplicate_records (gateway.tests.test_gateway.GatewayTests.
+test_lost_acknowledgement_after_commit_leaves_no_missing_or_duplicate_records) ... ok
+test_permanent_rejection_is_quarantined_not_dropped_and_does_not_block_good_records (gateway.tests.test_gateway.Gateway
+Tests.test_permanent_rejection_is_quarantined_not_dropped_and_does_not_block_good_records) ... ok
+test_restart_with_same_sqlite_file_drains_1800_backlog 
+(gateway.tests.test_gateway.GatewayTests.test_restart_with_same_sqlite_file_drains_1800_backlog) ... ok
+test_sqlite_disk_full_raises_and_keeps_acknowledged_rows 
+(gateway.tests.test_gateway.GatewayTests.test_sqlite_disk_full_raises_and_keeps_acknowledged_rows) ... ok
+test_start_time_requires_offset (gateway.tests.test_gateway.GatewayTests.test_start_time_requires_offset) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 22.127s
+
+OK
+{"test": "lost_ack_1800", "responses_dropped_after_commit": 3, "requests_forwarded_to_backend": 12, "records_inserted_total": 1800, "duplicate_records_absorbed": 600, "committed_rows": 1800, "expected_rows": 1800, "missing": 0, "unexpected": 0, "gateway_transient_failures": 3, "wall_seconds": 2.25}
+{"test": "restart_drain_1800", "simulated_outage": true, "collection_failed_attempts": 5, "collect_seconds": 10.875, "drain_seconds": 0.831, "total_wall_seconds": 12.34, "requests_to_drain": 9, "queue_disk_bytes_at_1800": 5013056}

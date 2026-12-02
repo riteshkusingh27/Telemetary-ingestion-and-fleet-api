@@ -1,0 +1,52 @@
+# Seed S = 9152
+
+# Build output and language caches
+/target/
+*.class
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local databases, logs, and configuration
+/logs/
+*.log
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+.env
+.env.*
+!.env.example
+.aws/
+
+# Local AI tooling and draft notes
+.claude/
+.codex/
+.agents/
+.cursor/
+.aider*
+/9152_ai_use_log.md
+/9152_ai_use_log_draft.md
+/9152_ai_prompts.md
+
+# Editor and OS files
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+.apt_generated/
+*.iml
+Thumbs.db
+Desktop.ini
+.DS_Store
+~$*.docx
+
+# Scratch benchmarks and generated starter documentation
+/results/smoke/
+/HELP.md 

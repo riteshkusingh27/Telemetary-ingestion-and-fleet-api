@@ -1,0 +1,5 @@
+*
+!target/demo-0.0.1-SNAPSHOT.jar
+!gateway
+gateway/tests
+**/__pycache__

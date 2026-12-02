@@ -1,0 +1,49 @@
+# Seed S = 9152
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: postgres
+    environment:
+      POSTGRES_DB: telemetry
+      POSTGRES_USER: telemetry
+      POSTGRES_PASSWORD: telemetry
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U telemetry -d telemetry"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    profiles: ["app"]
+    container_name: backend
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/telemetry
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+
+  gateway:
+    profiles: ["gateway"]
+    container_name: gateway
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    environment:
+      BACKEND_URL: http://backend:8080
+      GATEWAY_DB: /data/queue.sqlite
+    volumes:
+      - gateway-queue:/data
+      - ./data:/csv:ro
+
+volumes:
+  pgdata:
+  gateway-queue:

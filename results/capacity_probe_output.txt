@@ -1,0 +1,4 @@
+﻿{"mode": "distinct", "workers": 1, "seconds": 15, "batch_size": 200, "records_per_sec": 2813, "batches": 211, "errors": 0, "p50_ms": 67, "p95_ms": 86}
+{"mode": "distinct", "workers": 4, "seconds": 15, "batch_size": 200, "records_per_sec": 9627, "batches": 722, "errors": 0, "p50_ms": 76, "p95_ms": 106}
+{"mode": "distinct", "workers": 8, "seconds": 15, "batch_size": 200, "records_per_sec": 15413, "batches": 1156, "errors": 0, "p50_ms": 95, "p95_ms": 133}
+{"mode": "same", "workers": 4, "seconds": 15, "batch_size": 200, "records_per_sec": 3013, "batches": 226, "errors": 0, "p50_ms": 193, "p95_ms": 664}

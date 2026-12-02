@@ -1,0 +1,52 @@
+﻿{
+  "run_id": "LSTEADY1",
+  "scenario": "steady",
+  "measure_window_seconds": 300.0,
+  "offered": {
+    "live_records_per_sec_target": 200.0,
+    "live_records_scheduled_total": 66000,
+    "live_requests_per_sec_offered_in_window": 200.0,
+    "backlog_batches_per_sec_target": null,
+    "backlog_records_per_sec_target": null
+  },
+  "achieved": {
+    "acked_records_per_sec_in_window": 200.0,
+    "batch_requests_per_sec_in_window": 200.0,
+    "live_acked_records_per_sec_in_window": 200.0,
+    "dispatch_lag_ms_p95": 0.7,
+    "dispatch_lag_ms_max": 1184.33
+  },
+  "latency_ms_per_request_attempt": {
+    "live": {
+      "p50": 2.59,
+      "p95": 4.31,
+      "p99": 28.79,
+      "max": 520.9,
+      "n": 66000
+    },
+    "backlog": {
+      "p50": null,
+      "p95": null,
+      "p99": null,
+      "max": null,
+      "n": 0
+    },
+    "all": {
+      "p50": 2.59,
+      "p95": 4.31,
+      "p99": 28.79,
+      "max": 520.9,
+      "n": 66000
+    }
+  },
+  "errors_total": 0,
+  "retries_total": 0,
+  "records": {
+    "expected_unique": 66000,
+    "committed_rows": 66000,
+    "committed_distinct": 66000,
+    "missing": 0,
+    "duplicates": 0
+  }
+}
+results written to C:\Users\aishu\Downloads\Telemetary Ingestion and fleet\Telemerary ingestin and fleet\results\load_steady_LSTEADY1.json

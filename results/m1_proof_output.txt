@@ -1,0 +1,26 @@
+﻿cart under test: proof-124642
+
+=== CASE 1: upload a valid batch ===
+{"cartId":"proof-124642","received":3,"inserted":3,"duplicates":0,"receivedAt":"2026-12-02T07:16:42.540205Z"}
+HTTP 200
+rows stored:
+p1|2026-12-02 04:30:00+00|4.2||ON||2026-12-02 07:16:42.540205+00
+p2|2026-12-02 04:30:10+00|4.3||ON||2026-12-02 07:16:42.540205+00
+p3|2026-12-02 04:30:20+00|||ON||2026-12-02 07:16:42.540205+00
+row count after case 1: 3
+
+=== CASE 2: replay the identical batch ===
+{"cartId":"proof-124642","received":3,"inserted":0,"duplicates":3,"receivedAt":"2026-12-02T07:16:42.909329Z"}
+HTTP 200
+row count after case 2: 3
+RESULT: PASS (count unchanged)
+
+=== CASE 3: mixed batch, one new record and one stored ID with different data ===
+{"detail":"A recordId already exists with different data. Nothing from this batch was stored.","status":409,"title":"Record conflict","code":"RECORD_CONFLICT","conflictingRecordIds":["p1"]}
+HTTP 409
+existing row p1 before: 1|proof-124642|p1|1|2026-12-02 04:30:00+00|2026-12-02 07:16:42.540205+00|4.2||f|ON|ON|24.1|1.8|81|||
+existing row p1 after:  1|proof-124642|p1|1|2026-12-02 04:30:00+00|2026-12-02 07:16:42.540205+00|4.2||f|ON|ON|24.1|1.8|81|||
+p1 unchanged: True
+p-new rows present (expect 0): 0
+row count after case 3: 3 (expect 3)
+RESULT: PASS (409 expected above, original intact, new row rolled back)

@@ -1,0 +1,1 @@
+﻿{"queue_pending": 0, "queue_rejected": 0, "queue_disk_bytes": 5635536, "requests": 907, "acked_records": 173514, "inserted_by_server": 173514, "duplicates_reported_by_server": 0, "transient_failures": 0, "rejected_records": 0, "max_request_seconds": 2.4233, "csv_rows_read": 173514, "replay_seconds": 100.404}

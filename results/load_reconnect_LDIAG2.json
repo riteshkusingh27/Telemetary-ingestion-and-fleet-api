@@ -1,0 +1,150 @@
+{
+  "seed": 9152,
+  "run_id": "LDIAG2",
+  "scenario": "reconnect",
+  "label": "local single-machine benchmark",
+  "command": "python loadtest/load_test.py --scenario reconnect --carts 2000 --warmup 20 --reconnect-carts 200 --backlog 1800 --backlog-batch 200 --backlog-batches-per-sec 5 --run-id LDIAG2 --out-dir results\\diag",
+  "parameters": {
+    "scenario": "reconnect",
+    "url": "http://localhost:8080",
+    "carts": 2000,
+    "warmup": 20.0,
+    "duration": 300.0,
+    "reconnect_carts": 200,
+    "backlog": 1800,
+    "backlog_batch": 200,
+    "backlog_batches_per_sec": 5.0,
+    "workers": 64,
+    "timeout": 15.0,
+    "run_id": "LDIAG2",
+    "out_dir": "results\\diag"
+  },
+  "started_at_utc": "2026-12-02T07:45:23.361847+00:00",
+  "total_wall_seconds": 383.7,
+  "warmup_seconds": 20.0,
+  "measure_window_seconds": 363.7,
+  "offered": {
+    "live_records_per_sec_target": 200.0,
+    "live_records_scheduled_total": 76670,
+    "live_requests_per_sec_offered_in_window": 199.83,
+    "backlog_batches_per_sec_target": 5.0,
+    "backlog_records_per_sec_target": 1000.0
+  },
+  "achieved": {
+    "acked_records_per_sec_in_window": 1189.8,
+    "batch_requests_per_sec_in_window": 204.78,
+    "live_acked_records_per_sec_in_window": 199.83,
+    "dispatch_lag_ms_p95": 1.38,
+    "dispatch_lag_ms_max": 1086.65
+  },
+  "latency_ms_per_request_attempt": {
+    "live": {
+      "p50": 2.61,
+      "p95": 10.69,
+      "p99": 116.75,
+      "max": 490.12,
+      "n": 76670
+    },
+    "backlog": {
+      "p50": 65.02,
+      "p95": 100.28,
+      "p99": 200.55,
+      "max": 446.52,
+      "n": 1800
+    },
+    "all": {
+      "p50": 2.63,
+      "p95": 35.63,
+      "p99": 121.61,
+      "max": 490.12,
+      "n": 78470
+    }
+  },
+  "latency_ms_including_retries": {
+    "live": {
+      "p50": 2.61,
+      "p95": 10.69,
+      "p99": 116.76,
+      "max": 490.12,
+      "n": 76670
+    },
+    "backlog": {
+      "p50": 65.02,
+      "p95": 100.29,
+      "p99": 200.55,
+      "max": 446.53,
+      "n": 1800
+    }
+  },
+  "requests_total": 78470,
+  "errors_by_type": {},
+  "errors_total": 0,
+  "retries_total": 0,
+  "request_body_bytes": {
+    "mean": 1604.4,
+    "live_single_record_mean": 331.8
+  },
+  "records": {
+    "expected_unique": 436670,
+    "committed_rows": 436670,
+    "committed_distinct": 436670,
+    "missing": 0,
+    "duplicates": 0
+  },
+  "environment": {
+    "python": "3.13.7",
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+    "logical_cpus": 8,
+    "ram_gb": "7.8",
+    "java": [
+      "java version \"27.0.1.1\" 2026-11-17",
+      "Java(TM) SE Runtime Environment (build 27.0.1.1+4-22)"
+    ],
+    "docker": "client 29.10.1 server 29.10.1",
+    "docker_vm_cpus_mem_bytes": "8 cpus 4017778688",
+    "postgres": "PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+    "postgres_settings": [
+      "fsync=on",
+      "max_connections=100",
+      "shared_buffers=16384",
+      "synchronous_commit=on",
+      "wal_level=replica"
+    ],
+    "backend_pid": "19912",
+    "backend_config": {
+      "hikari_pool": "20 (default)",
+      "tomcat_threads": "100 (default)",
+      "max_batch_size": "500 (default)"
+    },
+    "note": "load generator, backend, and PostgreSQL container all share this one machine"
+  },
+  "backend_cpu_seconds_used": 68.2,
+  "load_generator_cpu_seconds_used": 52.4,
+  "docker_stats_samples": [
+    {
+      "at_s": 50.0,
+      "docker_stats": "telemeraryingestinandfleet-postgres-1 cpu=22.91% mem=311.7MiB / 3.742GiB"
+    },
+    {
+      "at_s": 100.0,
+      "docker_stats": "telemeraryingestinandfleet-postgres-1 cpu=15.14% mem=313.2MiB / 3.742GiB"
+    },
+    {
+      "at_s": 150.0,
+      "docker_stats": "telemeraryingestinandfleet-postgres-1 cpu=20.03% mem=316.9MiB / 3.742GiB"
+    }
+  ],
+  "reconnect": {
+    "reconnecting_carts": 200,
+    "backlog_records_per_cart": 1800,
+    "backlog_records_total": 360000,
+    "backlog_batch_size": 200,
+    "rate_limit_batches_per_sec": 5.0,
+    "rate_limit_records_per_sec": 1000.0,
+    "backlog_batches": 1800,
+    "drain_seconds": 363.4,
+    "drain_records_per_sec": 990.8,
+    "ideal_drain_seconds_at_rate_limit": 360.0
+  }
+}

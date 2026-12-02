@@ -1,0 +1,33 @@
+﻿S = 9152
+--- worked model ---
+S: 9152
+S mod 121: 77
+B bytes per record on the wire: 257
+S mod 7: 3
+D hours of outage: 5
+queued records per cart: 1800
+backlog bytes per cart: 462600
+records/sec at 100 carts: 10.0
+records/sec at 2000 carts: 200.0
+bytes/sec at 2000 carts: 51400.0
+bytes per 30-day month at 2000 carts: 133228800000.0
+GB (10^9) per month at 2000 carts: 133.23
+GiB (2^30) per month at 2000 carts: 124.08
+--- measured (not the 257-byte model) ---
+rows measured (CSV cart 1, first rows): 1800
+JSON bytes, single-record request: 317
+JSON bytes per record in a 200-record request (nulls included): 273.0
+JSON bytes per record if null fields were omitted: 142.0
+SQLite payload bytes per queued record: 271.4
+SQLite file bytes after checkpoint: 643072
+SQLite bytes per record on disk: 357.3
+JSON per record vs model B: 6.2%
+SQLite per record vs model B: 39.0%
+--- PostgreSQL ---
+PostgreSQL rows in telemetry: 1426314
+table bytes (heap + toast + fsm/vm): 207060992
+index bytes: 221478912
+avg tuple bytes (pg_column_size, no row header): 139.6
+table bytes per row: 145.2
+table+index bytes per row: 300.5
+table+index per row vs model B: 16.9%

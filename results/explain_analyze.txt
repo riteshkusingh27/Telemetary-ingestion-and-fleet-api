@@ -1,0 +1,45 @@
+﻿ rows_in_table 
+---------------
+       1599828
+(1 row)
+
+                                                       QUERY PLAN                                                       
+------------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=0.567..0.569 rows=1 loops=1)
+   Buffers: shared hit=5
+   ->  Index Only Scan Backward using ix_telemetry_cart_recorded on telemetry (actual time=0.564..0.565 rows=1 loops=1)
+         Index Cond: (cart_id = '1'::text)
+         Heap Fetches: 1
+         Buffers: shared hit=5
+ Planning:
+   Buffers: shared hit=36
+ Planning Time: 1.026 ms
+ Execution Time: 0.657 ms
+(10 rows)
+
+                                                                                         QUERY PLAN                                                                                         
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=0.046..0.149 rows=101 loops=1)
+   Buffers: shared hit=7
+   ->  Index Only Scan using ix_telemetry_cart_recorded on telemetry (actual time=0.046..0.141 rows=101 loops=1)
+         Index Cond: ((cart_id = '1'::text) AND (recorded_at >= '2026-12-01 02:00:00+00'::timestamp with time zone) AND (recorded_at < '2026-12-01 04:00:00+00'::timestamp with time zone))
+         Heap Fetches: 50
+         Buffers: shared hit=7
+ Planning:
+   Buffers: shared hit=13
+ Planning Time: 0.192 ms
+ Execution Time: 0.171 ms
+(10 rows)
+
+                                                                                                                                         QUERY PLAN                                                                                                                                         
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=0.167..0.390 rows=101 loops=1)
+   Buffers: shared hit=5
+   ->  Index Only Scan using ix_telemetry_cart_recorded on telemetry (actual time=0.166..0.384 rows=101 loops=1)
+         Index Cond: ((cart_id = 'load-0042'::text) AND (recorded_at >= '2026-12-02 07:00:00+00'::timestamp with time zone) AND (recorded_at < '2026-12-02 09:00:00+00'::timestamp with time zone) AND (ROW(recorded_at, id) > ROW('2026-12-02 07:30:00+00'::timestamp with time zone, 1)))
+         Heap Fetches: 0
+         Buffers: shared hit=5
+ Planning Time: 0.087 ms
+ Execution Time: 0.586 ms
+(8 rows)
+

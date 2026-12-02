@@ -1,0 +1,138 @@
+{
+  "seed": 9152,
+  "run_id": "LSTEADY1",
+  "scenario": "steady",
+  "label": "local single-machine benchmark",
+  "command": "python loadtest/load_test.py --scenario steady --carts 2000 --warmup 30 --duration 300 --run-id LSTEADY1",
+  "parameters": {
+    "scenario": "steady",
+    "url": "http://localhost:8080",
+    "carts": 2000,
+    "warmup": 30.0,
+    "duration": 300.0,
+    "reconnect_carts": 200,
+    "backlog": 1800,
+    "backlog_batch": 200,
+    "backlog_batches_per_sec": 5.0,
+    "workers": 64,
+    "timeout": 15.0,
+    "run_id": "LSTEADY1",
+    "out_dir": "C:\\Users\\aishu\\Downloads\\Telemetary Ingestion and fleet\\Telemerary ingestin and fleet\\results"
+  },
+  "started_at_utc": "2026-12-02T07:22:58.851264+00:00",
+  "total_wall_seconds": 330.1,
+  "warmup_seconds": 30.0,
+  "measure_window_seconds": 300.0,
+  "offered": {
+    "live_records_per_sec_target": 200.0,
+    "live_records_scheduled_total": 66000,
+    "live_requests_per_sec_offered_in_window": 200.0,
+    "backlog_batches_per_sec_target": null,
+    "backlog_records_per_sec_target": null
+  },
+  "achieved": {
+    "acked_records_per_sec_in_window": 200.0,
+    "batch_requests_per_sec_in_window": 200.0,
+    "live_acked_records_per_sec_in_window": 200.0,
+    "dispatch_lag_ms_p95": 0.7,
+    "dispatch_lag_ms_max": 1184.33
+  },
+  "latency_ms_per_request_attempt": {
+    "live": {
+      "p50": 2.59,
+      "p95": 4.31,
+      "p99": 28.79,
+      "max": 520.9,
+      "n": 66000
+    },
+    "backlog": {
+      "p50": null,
+      "p95": null,
+      "p99": null,
+      "max": null,
+      "n": 0
+    },
+    "all": {
+      "p50": 2.59,
+      "p95": 4.31,
+      "p99": 28.79,
+      "max": 520.9,
+      "n": 66000
+    }
+  },
+  "latency_ms_including_retries": {
+    "live": {
+      "p50": 2.59,
+      "p95": 4.31,
+      "p99": 28.79,
+      "max": 520.9,
+      "n": 66000
+    },
+    "backlog": {
+      "p50": null,
+      "p95": null,
+      "p99": null,
+      "max": null,
+      "n": 0
+    }
+  },
+  "requests_total": 66000,
+  "errors_by_type": {},
+  "errors_total": 0,
+  "retries_total": 0,
+  "request_body_bytes": {
+    "mean": 333.8,
+    "live_single_record_mean": 333.8
+  },
+  "records": {
+    "expected_unique": 66000,
+    "committed_rows": 66000,
+    "committed_distinct": 66000,
+    "missing": 0,
+    "duplicates": 0
+  },
+  "environment": {
+    "python": "3.13.7",
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+    "logical_cpus": 8,
+    "ram_gb": "7.8",
+    "java": [
+      "java version \"27.0.1.1\" 2026-11-17",
+      "Java(TM) SE Runtime Environment (build 27.0.1.1+4-22)"
+    ],
+    "docker": "client 29.10.1 server 29.10.1",
+    "docker_vm_cpus_mem_bytes": "8 cpus 4017778688",
+    "postgres": "PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+    "postgres_settings": [
+      "fsync=on",
+      "max_connections=100",
+      "shared_buffers=16384",
+      "synchronous_commit=on",
+      "wal_level=replica"
+    ],
+    "backend_pid": "6540",
+    "backend_config": {
+      "hikari_pool": "20 (default)",
+      "tomcat_threads": "100 (default)",
+      "max_batch_size": "500 (default)"
+    },
+    "note": "load generator, backend, and PostgreSQL container all share this one machine"
+  },
+  "backend_cpu_seconds_used": 51.1,
+  "load_generator_cpu_seconds_used": 28.0,
+  "docker_stats_samples": [
+    {
+      "at_s": 50.0,
+      "docker_stats": "telemeraryingestinandfleet-postgres-1 cpu=0.04% mem=87.89MiB / 3.742GiB"
+    },
+    {
+      "at_s": 100.0,
+      "docker_stats": "telemeraryingestinandfleet-postgres-1 cpu=14.30% mem=91.4MiB / 3.742GiB"
+    },
+    {
+      "at_s": 150.0,
+      "docker_stats": "telemeraryingestinandfleet-postgres-1 cpu=5.18% mem=96.27MiB / 3.742GiB"
+    }
+  ]
+}

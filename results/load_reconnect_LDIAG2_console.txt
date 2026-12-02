@@ -1,0 +1,64 @@
+{
+  "run_id": "LDIAG2",
+  "scenario": "reconnect",
+  "measure_window_seconds": 363.7,
+  "offered": {
+    "live_records_per_sec_target": 200.0,
+    "live_records_scheduled_total": 76670,
+    "live_requests_per_sec_offered_in_window": 199.83,
+    "backlog_batches_per_sec_target": 5.0,
+    "backlog_records_per_sec_target": 1000.0
+  },
+  "achieved": {
+    "acked_records_per_sec_in_window": 1189.8,
+    "batch_requests_per_sec_in_window": 204.78,
+    "live_acked_records_per_sec_in_window": 199.83,
+    "dispatch_lag_ms_p95": 1.38,
+    "dispatch_lag_ms_max": 1086.65
+  },
+  "latency_ms_per_request_attempt": {
+    "live": {
+      "p50": 2.61,
+      "p95": 10.69,
+      "p99": 116.75,
+      "max": 490.12,
+      "n": 76670
+    },
+    "backlog": {
+      "p50": 65.02,
+      "p95": 100.28,
+      "p99": 200.55,
+      "max": 446.52,
+      "n": 1800
+    },
+    "all": {
+      "p50": 2.63,
+      "p95": 35.63,
+      "p99": 121.61,
+      "max": 490.12,
+      "n": 78470
+    }
+  },
+  "errors_total": 0,
+  "retries_total": 0,
+  "records": {
+    "expected_unique": 436670,
+    "committed_rows": 436670,
+    "committed_distinct": 436670,
+    "missing": 0,
+    "duplicates": 0
+  },
+  "reconnect": {
+    "reconnecting_carts": 200,
+    "backlog_records_per_cart": 1800,
+    "backlog_records_total": 360000,
+    "backlog_batch_size": 200,
+    "rate_limit_batches_per_sec": 5.0,
+    "rate_limit_records_per_sec": 1000.0,
+    "backlog_batches": 1800,
+    "drain_seconds": 363.4,
+    "drain_records_per_sec": 990.8,
+    "ideal_drain_seconds_at_rate_limit": 360.0
+  }
+}
+results written to results\diag\load_reconnect_LDIAG2.json

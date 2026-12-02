@@ -1,0 +1,81 @@
+﻿{
+  "S": 9152,
+  "pricing_date": "2026-12-02",
+  "status": "UNVERIFIED ESTIMATE: unit prices are not read from the AWS price list",
+  "usd_inr": 90.0,
+  "unit_prices_usd": {
+    "rds_postgres_m6g_large_multi_az_hour": 0.356,
+    "rds_postgres_t4g_medium_single_az_hour": 0.084,
+    "rds_gp3_gb_month_single_az": 0.131,
+    "rds_gp3_gb_month_multi_az": 0.262,
+    "fargate_vcpu_hour": 0.0426,
+    "fargate_gb_hour": 0.00467,
+    "alb_hour": 0.0239,
+    "alb_lcu_hour": 0.008,
+    "s3_standard_gb_month": 0.025,
+    "cloudwatch_logs_and_metrics_month_small": 15.0,
+    "cloudwatch_logs_and_metrics_month_large": 40.0,
+    "backup_storage_gb_month": 0.119
+  },
+  "scenarios": [
+    {
+      "carts": 100,
+      "rows_per_day": 864000,
+      "hot_window_days": 365,
+      "hot_gb": 94.8,
+      "provisioned_db_storage_gb": 142.1,
+      "archive_gb_after_one_year": 6.3,
+      "lines_usd": {
+        "PostgreSQL instance": 61.32,
+        "PostgreSQL storage (hot window)": 18.62,
+        "Application containers": 18.96,
+        "Load balancer": 18.91,
+        "Logs and metrics": 15.0,
+        "Backups beyond free allowance": 0.0,
+        "S3 archive (1 year, Parquet)": 0.16
+      },
+      "total_usd_per_month": 132.96,
+      "total_inr_per_month": 11967,
+      "inr_per_cart_per_month": 119.67
+    },
+    {
+      "carts": 2000,
+      "rows_per_day": 17280000,
+      "hot_window_days": 365,
+      "hot_gb": 1895.3,
+      "provisioned_db_storage_gb": 2843.0,
+      "archive_gb_after_one_year": 126.1,
+      "lines_usd": {
+        "PostgreSQL instance": 259.88,
+        "PostgreSQL storage (hot window)": 744.86,
+        "Application containers": 75.83,
+        "Load balancer": 23.29,
+        "Logs and metrics": 40.0,
+        "Backups beyond free allowance": 169.16,
+        "S3 archive (1 year, Parquet)": 3.15
+      },
+      "total_usd_per_month": 1316.17,
+      "total_inr_per_month": 118455,
+      "inr_per_cart_per_month": 59.23
+    }
+  ],
+  "target_inr_per_cart_per_month_excluding_sim": 60,
+  "meets_target_at_2000": true,
+  "top_three_cost_drivers_at_2000": [
+    {
+      "item": "PostgreSQL storage (hot window)",
+      "usd": 744.86,
+      "share_pct": 56.6
+    },
+    {
+      "item": "PostgreSQL instance",
+      "usd": 259.88,
+      "share_pct": 19.7
+    },
+    {
+      "item": "Backups beyond free allowance",
+      "usd": 169.16,
+      "share_pct": 12.9
+    }
+  ]
+}

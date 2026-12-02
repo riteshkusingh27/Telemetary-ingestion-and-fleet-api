@@ -1,0 +1,2 @@
+﻿rows | 173514 | 173514 | 40
+repeated pairs kept separate | 714
