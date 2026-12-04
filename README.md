@@ -33,28 +33,59 @@ This project collects telemetry from refrigerated delivery carts. A Python gatew
 - **Fleet queries:** Device time drives reading order and delivery windows. Server receive time tracks last contact. A late reading can update last contact while leaving the latest sensor reading in place.
 - **Containers:** Docker Compose connects the gateway, backend, and database. Named volumes persist PostgreSQL and SQLite across container recreation.
 
-## Run from a fresh checkout
+## Prerequisites
 
-Install Docker with Compose v2, a **JDK 25 or newer**, and Maven on your PATH. The project used Maven **3.10.2**. Install Python **3.13** on the host to run the gateway tests, load generator, or calculation scripts. The Python scripts use the standard library.
+These instructions use **Windows PowerShell**. Run the project commands from the repository root.
 
-Run these commands in **PowerShell from the repository root**:
+| Prerequisite | What you need |
+| --- | --- |
+| Docker Desktop with Compose v2 | Start Docker Desktop and wait for its Linux container engine. PostgreSQL runs in Docker, and the Java tests use Testcontainers. |
+| JDK 25 or newer | Put the JDK on `PATH`. The Maven Wrapper downloads Maven **3.10.2** on first use. |
+| Python 3.13 | Required on the host for gateway tests, benchmarks, and calculations. The scripts use the standard library. |
+| Git | Required if cloning GitHub. If using the source ZIP, extract it and open PowerShell in its project root. |
+| Network and local ports | The first run needs access to Maven dependencies and Docker images. Keep host ports `18081` and `5432` free. |
+
+Check the installed tools and confirm the Docker engine is running:
 
 ```powershell
-mvn -B package -DskipTests
+java -version
+python --version
+docker compose version
+docker info
+```
+
+## 1. Get the source and start the stack
+
+For a fresh GitHub checkout:
+
+```powershell
+git clone https://github.com/riteshkusingh27/Telemetary-ingestion-and-fleet-api.git
+Set-Location Telemetary-ingestion-and-fleet-api
+```
+
+Build the JAR, build the Docker images, and start PostgreSQL and the backend:
+
+```powershell
+.\mvnw.cmd -B package -DskipTests
 $env:BACKEND_PORT = '18081'
 docker compose --profile app --profile gateway build backend gateway
 docker compose --profile app up -d --wait postgres backend
-curl.exe -f http://localhost:18081/v3/api-docs
+curl.exe --retry 15 --retry-delay 2 --retry-connrefused -f http://localhost:18081/v3/api-docs
 ```
 
 Maven builds the executable JAR that the backend Dockerfile copies into its image. Flyway creates the tables and seeds demo delivery `DLV-DEMO-001`. Open [Swagger UI](http://localhost:18081/swagger-ui.html) or the [OpenAPI specification](http://localhost:18081/v3/api-docs).
 
 Your browser connects to host port **18081**. Spring Boot listens on port **8080** inside Docker, and the gateway connects to `http://backend:8080` over the Compose network.
 
-### Replay the dataset
+## 2. Replay the dataset and verify it
+
+The GitHub checkout contains `data/telemetry_9152.csv`. The commands also accept `data/9152_telemetry.csv` if that is the name in the source ZIP.
 
 ```powershell
-docker compose run --rm gateway replay /csv/telemetry_9152.csv --start 2026-12-01T00:00:00Z
+$csv = if (Test-Path 'data/telemetry_9152.csv') { 'telemetry_9152.csv' } elseif (Test-Path 'data/9152_telemetry.csv') { '9152_telemetry.csv' } else { throw 'Seed 9152 CSV is missing from data/.' }
+docker compose run --rm gateway replay "/csv/$csv" --start 2026-12-01T00:00:00Z
+docker compose run --rm gateway replay "/csv/$csv" --start 2026-12-01T00:00:00Z
+docker compose exec -T postgres psql -U telemetry -d telemetry -c "SELECT count(*) AS readings, count(DISTINCT cart_id) AS carts FROM telemetry WHERE record_id LIKE 'csv9152-%';"
 ```
 
 The gateway runs this job in a container and exits when it finishes. Add `--limit 100` for a quick smoke run. Use the full file to populate the demo delivery.
@@ -65,7 +96,7 @@ The gateway runs this job in a container and exits when it finishes. Add `--limi
 
 See the [container replay result](results/csv_replay_container_run.json), [database check](results/csv_replay_container_db_check.txt), and [duplicate replay result](results/csv_replay_full_run2.json).
 
-### Use the fleet API
+## 3. Query the fleet API
 
 | Method and path | What it returns |
 | --- | --- |
@@ -82,7 +113,19 @@ curl.exe "http://localhost:18081/api/v1/deliveries/DLV-DEMO-001/temperatures?lim
 
 History queries include the start time and exclude the end time. Pass `nextCursor` back as `cursor` for the next page.
 
-### Demonstrate the offline queue
+## 4. Reproduce the storage and cost calculations
+
+Run the storage check after the CSV replay and before the offline demo, ingestion proof, or benchmarks if you want a CSV-only measurement. Its PostgreSQL measurement includes all rows currently stored in `telemetry`. The cost commands use the report's recorded input of **300.5 PostgreSQL bytes per row**, including indexes.
+
+```powershell
+python 9152_check_calculation.py --measure --postgres
+python 9152_cost_model.py --pg-bytes-per-row 300.5
+python 9152_cost_model.py --pg-bytes-per-row 300.5 --hot-days 365
+```
+
+The outage model gives **462,600 wire bytes per cart**. The 30-day database model estimates **₹105.27/cart/month at 100 carts** and **₹21.48/cart/month at 2,000 carts**. The 365-day model estimates **₹59.23/cart/month at 2,000 carts**. Unit rates are unverified. India deployment, archive retrieval, and production authorization are proposed work.
+
+## 5. Demonstrate the offline queue
 
 ```powershell
 docker compose run --rm gateway simulate --cart demo-offline --count 1800 --interval 0 --offline --db /data/demo-offline.sqlite
@@ -93,10 +136,18 @@ docker compose run --rm gateway status --db /data/demo-offline.sqlite
 
 On a fresh queue, the first status shows **1,800 pending readings**. After nine batches of 200, the second status should show **0**. Each command runs in a separate container and reopens the same SQLite file on the gateway volume. The timestamps are 10 seconds apart to represent five hours of readings.
 
-## Run the tests
+## 6. Run the integration tests and ingestion proof
+
+The ingestion proof sends a new batch, replays it, and submits a conflicting batch. The last request should return HTTP `409` and leave the stored rows unchanged.
 
 ```powershell
-mvn -B test
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\m1_proof.ps1 -BaseUrl http://localhost:18081
+```
+
+Run the Java and gateway suites:
+
+```powershell
+.\mvnw.cmd -B test
 $env:BACKEND_URL = 'http://localhost:18081'
 python -m unittest gateway.tests.test_gateway -v
 ```
@@ -104,7 +155,13 @@ python -m unittest gateway.tests.test_gateway -v
 - The **16 Java integration tests** use PostgreSQL through Testcontainers. Docker must be running.
 - The **7 Python gateway tests** use the running Compose backend and database. They cover restart recovery, a lost acknowledgement after commit, rejected readings, storage limits, and stable replay IDs. See the [saved gateway test output](results/m2_gateway_tests_output.txt).
 
-## Reproduce the load tests
+To run only the lost-acknowledgement test with the same `BACKEND_URL`:
+
+```powershell
+python -m unittest gateway.tests.test_gateway.GatewayTests.test_lost_acknowledgement_after_commit_leaves_no_missing_or_duplicate_records -v
+```
+
+## 7. Reproduce the load tests
 
 Run the commands with the backend and database running. The generator sends synthetic telemetry directly to the API and checks committed counts in PostgreSQL. It writes a summary JSON and per-request CSV to `results/`. It generates a run ID by default. Supply a fresh value if you use `--run-id`.
 
@@ -120,7 +177,13 @@ python loadtest/load_test.py --scenario reconnect --carts 2000 --warmup 20 --rec
 
 Both runs had **zero missing rows, duplicate rows, request errors, or retries**. Database totals include warm-up. The generator, backend, and database shared one machine. The separate gateway tests exercise SQLite durability.
 
-When you finish, run `docker compose --profile app --profile gateway down`. The named volumes keep data for the next run.
+## 8. Stop the stack
+
+```powershell
+docker compose --profile app --profile gateway down
+```
+
+The named volumes keep data for the next run.
 
 ## Repository guide
 
@@ -135,10 +198,3 @@ When you finish, run `docker compose --profile app --profile gateway down`. The 
 | [9152_Report.docx](9152_Report.docx) | Main Option A report |
 | [9152_Data_Residency_Design.docx](9152_Data_Residency_Design.docx) | Proposed India storage, access controls, and one-year retrieval |
 | [9152_README.md](9152_README.md) | Seed-prefixed assignment reference |
-
-```powershell
-python 9152_check_calculation.py --measure
-python 9152_cost_model.py --pg-bytes-per-row 300.5
-```
-
-The outage model gives **462,600 wire bytes per cart**. The cost model estimates **₹105.27/cart/month at 100 carts** and **₹21.48/cart/month at 2,000 carts**. Unit rates are unverified. India deployment, archive retrieval, and production authorization are proposed work.
